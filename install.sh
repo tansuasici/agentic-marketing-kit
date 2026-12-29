@@ -155,19 +155,7 @@ if [ ! -e "$TARGET/linear.md" ]; then
   if [ "$DRYRUN" = "1" ]; then
     say "  would create  linear.md"
   else
-    cat > "$TARGET/linear.md" <<'EOF'
-# linear.md
-
-> Open marketing work for this project. **Now** is this session's work; **Next**
-> is queued; **Later** is ideas noticed in passing. If this project tracks tasks
-> somewhere else, use that instead.
-
-## Now
-
-## Next
-
-## Later
-EOF
+    cp "$SRC/templates/linear.md" "$TARGET/linear.md"
     say "  created  linear.md"
   fi
 else

@@ -10,7 +10,8 @@
 #
 # Flags:
 #   --dry-run        Show what would be removed; change nothing
-#   --keep-project   Preserve overlay (CLAUDE.project.md, MARKETING_MAP.md, linear.md)
+#   --keep-project   Keep the overlay (CLAUDE.project.md, MARKETING_MAP.md, linear.md)
+#                    even where it is still the empty template
 #   --force          Remove without confirmation
 #   --skills-only    Remove a --skills-only install: the files its manifest
 #                    lists, except the ones you changed. Assumed when that is
@@ -26,7 +27,7 @@ while [ $# -gt 0 ]; do
     --keep-project) KEEP_PROJECT=1; shift ;;
     --force) FORCE=1; shift ;;
     --skills-only) SKILLS_ONLY=1; shift ;;
-    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -65,9 +66,9 @@ done
 
 # Kit-managed files, file by file, from the kit's own tree.
 to_remove=(); changed=()
-add() {
+add() {  # add REL [KIT_COPY]
   [ -e "$TARGET/$1" ] || return 0
-  if cmp -s "$SRC/$1" "$TARGET/$1"; then to_remove+=( "$1" ); else changed+=( "$1" ); fi
+  if cmp -s "$SRC/${2:-$1}" "$TARGET/$1"; then to_remove+=( "$1" ); else changed+=( "$1" ); fi
 }
 add "CLAUDE.md"
 while IFS= read -r f; do add "${f#"$SRC"/}"; done < <(
@@ -77,9 +78,10 @@ if [ -d "$SRC/agent_docs" ]; then
   while IFS= read -r f; do add "${f#"$SRC"/}"; done < <(find "$SRC/agent_docs" -type f | sort)
 fi
 if [ "$KEEP_PROJECT" = "0" ]; then
-  to_remove+=( "CLAUDE.project.md" "linear.md" )
+  add "CLAUDE.project.md"
+  add "linear.md" "templates/linear.md"
   # A --skills-only install next to this one still reads the map.
-  [ -e "$SKILLS_MANIFEST" ] || to_remove+=( "MARKETING_MAP.md" )
+  [ -e "$SKILLS_MANIFEST" ] || add "MARKETING_MAP.md"
 fi
 
 # settings.json goes only if it is still exactly the kit's copy.

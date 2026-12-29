@@ -30,6 +30,7 @@
     "agents/",
     "hooks/",
     "skills-only/",
+    "templates/",
     "agent_docs/",
     ".claude/",
     ".claude-plugin/",
