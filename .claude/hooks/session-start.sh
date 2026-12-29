@@ -58,6 +58,9 @@ fi
 if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ] && [ ! -d "$ROOT/agent_docs" ]; then
   append_line "Kit runs as a plugin: read agent_docs/*.md from $CLAUDE_PLUGIN_ROOT/agent_docs/, and copy the MARKETING_MAP.md template from $CLAUDE_PLUGIN_ROOT/MARKETING_MAP.md."
 fi
+if [ -n "${CLAUDE_PLUGIN_ROOT:-}" ]; then
+  append_line "This project's own AGENTS.md and CLAUDE.md rules win over the kit's when they conflict. If the project names another place for tracking tasks, use that instead of linear.md."
+fi
 if [ -f "$ROOT/CLAUDE.project.md" ]; then
   if grep -q '<\.\.\.>' "$ROOT/CLAUDE.project.md" 2>/dev/null; then
     append_line "Project overlay: CLAUDE.project.md is still the template; fill in Product and Owner when you know them."

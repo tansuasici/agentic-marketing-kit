@@ -69,6 +69,34 @@ don't load and nothing is added to your repo; at session start a hook tells
 Claude where the `MARKETING_MAP.md` template is. To get the rules and the map in
 your repo, use npx or the clone.
 
+### For Codex, Antigravity and other agents (skills only)
+
+Agents that read skills from `.agents/skills/` can use the kit's skills without
+Claude Code. One command, in any project:
+
+```bash
+npx @tansuasici/claude-marketing-kit init --skills-only
+```
+
+It writes the 15 skills to `.agents/skills/`, the guides and two counting scripts
+they use to `.agents/kits/marketing-kit/`, and `MARKETING_MAP.md` if you don't
+have one. It never touches `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/` or
+`linear.md`, and it works next to the other kits. Then ask your agent to use the
+`brief` skill.
+
+**There are no hooks in this mode, so nothing blocks an unsourced claim or a
+send.** The skills carry the rules instead: `social-publish` shows the exact
+post, channel, account and time and waits for your yes, but only the agent
+following its instructions enforces that. Keep your agent's own approval prompt
+on for a scheduler connector.
+
+- `slop-audit` is installed as `marketing-slop-audit`, because the Design Kit has a skill with the same name.
+- A skill folder that isn't this kit's is never replaced; the installer warns and skips that skill.
+- `init --skills-only --upgrade` updates the kit's files and keeps any you changed. `--dry-run` shows what would happen.
+- `uninstall --skills-only` removes only the files listed in `.agents/kits/marketing-kit/manifest`, and keeps any you changed.
+
+From a clone: `bash ~/claude-marketing-kit/install.sh "$PWD" --skills-only`.
+
 ### Installer options
 
 | Flag | Description |
@@ -77,6 +105,7 @@ your repo, use npx or the clone.
 | `--force` | Replace kit files that already exist |
 | `--gitignore` | Keep the kit out of your repo |
 | `--dry-run` | Print what would happen; change nothing |
+| `--skills-only` | Install only the skills, under `.agents/`; takes `--upgrade` and `--dry-run` |
 
 These work with `npx @tansuasici/claude-marketing-kit init` and with
 `install.sh`.
@@ -84,15 +113,17 @@ These work with `npx @tansuasici/claude-marketing-kit init` and with
 Your overlay (`MARKETING_MAP.md`, `CLAUDE.project.md`, `linear.md`) is never
 overwritten. `npx @tansuasici/claude-marketing-kit uninstall` (or
 `bash ~/claude-marketing-kit/uninstall.sh "$PWD"` from a clone) asks first, then
-deletes only the files the kit installed; `--keep-project` also keeps the
-overlay.
+deletes the kit's files that are still identical to its own copy. A file that
+differs, such as a `CLAUDE.md` you already had, is kept and listed.
+The same goes for the overlay once you've written in it; `--keep-project` keeps
+even its empty templates.
 
 Requirements: bash, git and python3 (Node 18+ for npx).
 
 ### Next to another Claude kit
 
 The Design, Code and Research kits use the same `CLAUDE.md` and the same hook
-names, so two kits can't share a folder. `install.sh` and `uninstall.sh` stop
+names, so two full installs can't share a folder (`--skills-only` can). `install.sh` and `uninstall.sh` stop
 and change nothing when they find one of those kits in the target folder.
 
 Install this kit into a subfolder instead, and open Claude Code in that

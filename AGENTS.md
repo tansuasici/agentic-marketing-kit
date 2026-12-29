@@ -87,11 +87,11 @@ When Product, Audience, Positioning or Voice changes, add a row to `MARKETING_MA
 ---
 
 ## Verification (before calling a draft done)
-1. **Evidence.** Every claim has an Evidence row or a `[NEEDS PROOF]` mark. `.claude/hooks/claim-scan.sh` blocks unsourced quotes and "used by" lines and flags numbers and superlatives with no row; it can't judge whether a row really backs the sentence (the `claim-audit` skill does).
-2. **Banned words.** None present. `.claude/hooks/slop-scan.sh` flags list words in copy files after each write; it can't run the competitor test or judge voice (the `slop-audit` skill does).
+1. **Evidence.** Every claim has an Evidence row or a `[NEEDS PROOF]` mark. `.claude/hooks/claim-scan.sh` blocks unsourced quotes and "used by" lines and flags numbers and superlatives with no row. It only runs on Write and Edit, so write copy with those tools, not the shell; it can't judge whether a row really backs the sentence (the `claim-audit` skill does, and the `claim-checker` agent gives a second check from a context that didn't write the draft).
+2. **Banned words.** None present. `.claude/hooks/slop-scan.sh` flags list words in copy files after each write; it can't run the competitor test or judge voice (the `slop-audit` skill does, and the `brand-voice-reviewer` agent gives a second read from a context that didn't write the draft).
 3. **Limits.** Length, hashtags and media fit the channel row. Say whether you **counted** or are **estimating**. `.claude/hooks/channel-limits.sh` counts drafts that name their channel (`agent_docs/channels.md → Draft files`); it can't check media or aspect ratio.
 4. **Competitor test.** Could a competitor post this unchanged? If yes, it isn't done.
-5. **Read it as the buyer.** Would the person in Audience stop scrolling, and is the next step obvious?
+5. **Read it as the buyer.** Would the person in Audience stop scrolling, and is the next step obvious? The `skeptical-buyer` agent gives a second read from a context that didn't write the draft; it's one read, not a measurement.
 
 Never mark a draft complete without these checks. "It reads well" is not verification.
 
@@ -111,7 +111,7 @@ When the user corrects a draft ("too salesy", "we'd never say that", "wrong audi
 ---
 
 ## Task Tracking
-Open work lives in **`linear.md`** (Now / Next / Later). It is the single task file; don't create `tasks/todo.md`.
+Open work lives in **`linear.md`** (Now / Next / Later). If the project's own rules name another place for tasks, use that instead; don't keep two lists.
 
 ---
 

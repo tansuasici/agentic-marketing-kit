@@ -13,12 +13,15 @@
 #   --dry-run     Print what would happen; change nothing
 #   --force       Replace existing kit-managed files (the overlay is never
 #                 overwritten; .claude/settings.json is merged, not replaced)
+#   --skills-only Install only the skills, under .agents/, for agents other than
+#                 Claude Code. No hooks, no CLAUDE.md; works next to other kits.
+#                 Takes --upgrade and --dry-run. See skills-only/skills_only.py
 #
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
 TARGET="$PWD"
-UPGRADE=0; GITIGNORE=0; DRYRUN=0; FORCE=0
+UPGRADE=0; GITIGNORE=0; DRYRUN=0; FORCE=0; SKILLS_ONLY=0
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -26,7 +29,8 @@ while [ $# -gt 0 ]; do
     --gitignore) GITIGNORE=1; shift ;;
     --dry-run) DRYRUN=1; shift ;;
     --force) FORCE=1; shift ;;
-    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --skills-only) SKILLS_ONLY=1; shift ;;
+    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -38,6 +42,19 @@ if [ "$SRC" = "$TARGET" ]; then
   echo "Run this from your product repo, pointing at a kit checkout:" >&2
   echo "  bash /path/to/claude-marketing-kit/install.sh \"\$PWD\"" >&2
   exit 2
+fi
+
+# Skills only: its own paths and manifest, so another kit here is no conflict.
+if [ "$SKILLS_ONLY" = "1" ]; then
+  if [ "$FORCE" = "1" ] || [ "$GITIGNORE" = "1" ]; then
+    echo "install: --skills-only takes --upgrade and --dry-run only. It never replaces a file you changed." >&2
+    exit 2
+  fi
+  command -v python3 >/dev/null 2>&1 || { echo "install: --skills-only needs python3." >&2; exit 2; }
+  args=(install "$SRC" "$TARGET")
+  [ "$UPGRADE" = "1" ] && args+=(--upgrade)
+  [ "$DRYRUN" = "1" ] && args+=(--dry-run)
+  exec python3 "$SRC/skills-only/skills_only.py" "${args[@]}"
 fi
 
 # Another Claude kit here uses the same CLAUDE.md and hook names. The map alone
@@ -138,19 +155,7 @@ if [ ! -e "$TARGET/linear.md" ]; then
   if [ "$DRYRUN" = "1" ]; then
     say "  would create  linear.md"
   else
-    cat > "$TARGET/linear.md" <<'EOF'
-# linear.md
-
-> Open marketing work for this project. **Now** is this session's work; **Next**
-> is queued; **Later** is ideas noticed in passing. Single task file; don't
-> create `tasks/todo.md`.
-
-## Now
-
-## Next
-
-## Later
-EOF
+    cp "$SRC/templates/linear.md" "$TARGET/linear.md"
     say "  created  linear.md"
   fi
 else

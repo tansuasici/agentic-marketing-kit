@@ -75,7 +75,7 @@ def x_length(text):
 
 
 def first_paragraph(text):
-    return re.split(r"\n\s*\n", text, 1)[0].strip()
+    return re.split(r"\n\s*\n", text, maxsplit=1)[0].strip()
 
 
 def check(channel, text, n, total):

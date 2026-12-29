@@ -131,6 +131,27 @@ passes "upgrade" "$code" "$out"
 out=$(bash "$KIT/uninstall.sh" "$d" --force 2>&1); code=$?
 passes "uninstall" "$code" "$out" gone "$d/MARKETING_MAP.md"
 
+echo "a project's own files under the kit's names"
+d=$(fresh_dir); printf 'mine\n' > "$d/CLAUDE.md"
+out=$(bash "$KIT/uninstall.sh" "$d" --force 2>&1); code=$?
+passes "uninstall with no kit here keeps CLAUDE.md" "$code" "$out" is_mine "$d/CLAUDE.md"
+own=(CLAUDE.md .claude/skills/brief/SKILL.md .claude/hooks/session-start.sh .claude/agents/claim-checker.md agent_docs/channels.md linear.md MARKETING_MAP.md CLAUDE.project.md AGENTS.md .claude/settings.json)
+d=$(fresh_dir)
+for f in "${own[@]}"; do mkdir -p "$(dirname "$d/$f")"; printf 'mine\n' > "$d/$f"; done
+snap=$(snapshot "$d")
+bash "$KIT/install.sh" "$d" >/dev/null 2>&1
+out=$(bash "$KIT/uninstall.sh" "$d" --force 2>&1); code=$?
+for f in "${own[@]}"; do passes "install, then uninstall keeps $f" "$code" "$out" is_mine "$d/$f"; done
+if [[ "$out" == *"keep    CLAUDE.md"* ]]; then ok "and says it was kept"; else bad "and says it was kept" "  $out"; fi
+passes "and the kit's other files go" "$code" "$out" gone "$d/.claude/hooks/claim-scan.sh"
+if [ "$(snapshot "$d")" = "$snap" ]; then ok "and the folder is as it was before the install"; else bad "and the folder is as it was before the install" "  $(snapshot "$d")"; fi
+
+d=$(fresh_dir); bash "$KIT/install.sh" "$d" >/dev/null 2>&1
+printf 'my work\n' >> "$d/MARKETING_MAP.md"; printf -- '- [ ] my task\n' >> "$d/linear.md"
+bash "$KIT/uninstall.sh" "$d" --force >/dev/null 2>&1
+left=$(cd "$d" && find . -type f | LC_ALL=C sort | tr '\n' ' ')
+if [ "$left" = "./MARKETING_MAP.md ./linear.md " ]; then ok "a filled map and task list stay, empty templates go"; else bad "a filled map and task list stay, empty templates go" "  left: $left"; fi
+
 echo "the way out the uninstall message gives"
 d=$(other_kit design)
 printf 'mine\n' > "$d/CLAUDE.project.md"

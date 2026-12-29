@@ -10,7 +10,8 @@
 #   - hooks/hooks.json drifts from the hooks in .claude/settings.json, or a
 #     hook command is not rooted at "${CLAUDE_PLUGIN_ROOT}"
 #   - a .claude/skills/<name>/SKILL.md lacks `name: <name>` or a one-line
-#     `description:` (what `cmk skills` and Claude Code read)
+#     `description:` (what `cmk skills` and Claude Code read), or has any other
+#     frontmatter key (other agents that read these skills may reject it)
 #   - a .claude/agents/<name>.md lacks `name: <name>` or a one-line
 #     `description:` (what Claude Code reads to delegate)
 #
@@ -82,6 +83,9 @@ for skill in .claude/skills/*/SKILL.md; do
     fail=1
   elif ! printf '%s\n' "$front" | grep -qE '^description: *[^ >|]'; then
     echo "FAIL $skill: frontmatter needs a one-line \`description:\`"
+    fail=1
+  elif [ "$(printf '%s\n' "$front" | wc -l | tr -d ' ')" != "2" ]; then
+    echo "FAIL $skill: frontmatter may hold only \`name\` and \`description\`"
     fail=1
   else
     echo "ok   skill $dir"
