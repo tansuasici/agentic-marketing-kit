@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # upgrade-from-release.test.sh reads the last release's tag
       - run: bash tests/hooks/slop-scan.test.sh
       - run: bash tests/hooks/claim-scan.test.sh
       - run: bash tests/hooks/channel-limits.test.sh
@@ -36,3 +38,4 @@ jobs:
       - run: bash tests/install-other-kit.test.sh
       - run: bash tests/skills-only.test.sh
       - run: bash tests/install-user-files.test.sh
+      - run: bash tests/upgrade-from-release.test.sh

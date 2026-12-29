@@ -79,7 +79,9 @@ if [ -d "$SRC/agent_docs" ]; then
 fi
 if [ "$KEEP_PROJECT" = "0" ]; then
   add "CLAUDE.project.md"
-  add "linear.md" "templates/linear.md"
+  # The empty task list 0.2.0 and older wrote; an upgrade leaves it as it is.
+  if cmp -s "$SRC/templates/old/linear-0.2.0.md" "$TARGET/linear.md"; then to_remove+=( "linear.md" )
+  else add "linear.md" "templates/linear.md"; fi
   # A --skills-only install next to this one still reads the map.
   [ -e "$SKILLS_MANIFEST" ] || add "MARKETING_MAP.md"
 fi
