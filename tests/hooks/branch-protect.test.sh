@@ -79,6 +79,22 @@ git -C "$repo" checkout -q -b feat/y
 allows "bare push on a feature branch"    "$(run 'git push' "$repo")"
 allows "push origin HEAD on a feature branch" "$(run 'git push origin HEAD' "$repo")"
 
+# ---- long commands -----------------------------------------------------------
+
+git -C "$repo" checkout -q main
+# run_long FIRST_LINE: the line, then 200 KB of pushes to a feature branch
+run_long() {
+  local err code
+  err=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]+"\n"+"git push origin feat/x\n"*9000}}))' "$1" \
+    | (cd "$repo" && CLAUDE_PROJECT_DIR="$repo" "$HOOK") 2>&1 >/dev/null); code=$?
+  printf 'exit=%s|stdout=|stderr=%s' "$code" "$err"
+}
+blocks "push to main, then 200 KB more"   "$(run_long 'git push origin main')"            "Direct push to main/master"
+blocks "refspec to main, then 200 KB more" "$(run_long 'git push origin HEAD:main')"      "Direct push to main/master"
+blocks "force push, then 200 KB more"     "$(run_long 'git push --force origin feat/x')"  "Force push detected"
+blocks "push HEAD on main, then 200 KB more" "$(run_long 'git push origin HEAD')"         "resolves to protected branch"
+blocks "bare push on main, then 200 KB more" "$(run_long 'git push')"                     "bare 'git push' would push"
+
 # ---- other input -------------------------------------------------------------
 
 allows "commands that are not pushes"     "$(run 'git status')"

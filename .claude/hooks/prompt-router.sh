@@ -24,7 +24,7 @@ LOWER=$(printf '%s' "$PROMPT" | tr '[:upper:]' '[:lower:]')
 REMINDERS=""
 append() { REMINDERS="${REMINDERS}${1}"$'\n'; }
 # Whole words only: "postgres" is not "post".
-has() { printf '%s' "$LOWER" | grep -qE "(^|[^a-z])($1)([^a-z]|$)"; }
+has() { matches "$LOWER" -E "(^|[^a-z])($1)([^a-z]|$)"; }
 
 # Copy of any kind: the map comes first
 if has 'copy(writing)?|headlines?|taglines?|landing( page)?|hero|homepage|email(s)?|newsletter|launch|announcement|blog post'; then
