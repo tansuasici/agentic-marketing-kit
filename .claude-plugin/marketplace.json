@@ -6,14 +6,14 @@
     "url": "https://github.com/tansuasici"
   },
   "metadata": {
-    "description": "Marketing discipline kit for Claude Code: no unsourced claims, no AI-sounding copy, nothing published without approval.",
+    "description": "Market your own product with an AI agent: claims need a source, drafts are written per channel, and nothing is published without your approval.",
     "version": "0.2.1"
   },
   "plugins": [
     {
       "name": "agentic-marketing-kit",
       "source": "./",
-      "description": "Research → Position → Create → Gate → Measure for marketing work. A MARKETING_MAP.md context file, tiered session boot, and hooks (session-start, prompt-router, branch-protect, block-dangerous-commands). Skills, gates and agents land in later 0.1 work.",
+      "description": "Research → Position → Create → Gate → Measure for marketing work: 15 skills, 3 review agents and 8 hooks, built around a MARKETING_MAP.md file.",
       "version": "0.2.1",
       "author": {
         "name": "tansuasici",

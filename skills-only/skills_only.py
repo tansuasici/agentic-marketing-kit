@@ -122,7 +122,7 @@ EDITS = {
          "Cardinal Rule in `CLAUDE.md`.",
          "Used by `claim-audit`. This file expands the Cardinal Rule in each skill's `Kit rules`."),
         ("The order `claim-audit` and `claim-checker` follow:", "The order `claim-audit` follows:"),
-        ("a number Claude estimated", "a number you estimated"),
+        ("a number the agent estimated", "a number you estimated"),
         ("Hooks and agents grep for this literal string.", "The skills search for this literal string."),
     ],
     "agent_docs/positioning.md": [

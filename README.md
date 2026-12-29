@@ -4,7 +4,7 @@
 
 <h1 align="center">Agentic Marketing Kit</h1>
 
-<p align="center">Drop-in templates that make Claude Code market a developer product like the person who built it: claims backed by evidence, drafts written for one channel at a time, nothing published without your approval.</p>
+<p align="center">Market your own product with an AI agent: claims need a source, drafts are written per channel, and nothing is published without your approval.</p>
 
 <p align="center">
   <a href="https://github.com/tansuasici/agentic-marketing-kit/blob/main/CHANGELOG.md">Changelog</a>
@@ -15,12 +15,12 @@
   <img src="https://img.shields.io/badge/license-MIT-0f766e" alt="MIT">
 </p>
 
-> **Status:** 0.1, the first release line. Install with npx, from a clone or as
+> **Status:** early, 0.x releases. Install with npx, from a clone or as
 > a Claude Code plugin.
 
 ## The Problem
 
-Out of the box, Claude Code writes marketing that sounds like every other
+Out of the box, an AI agent writes marketing that sounds like every other
 launch post. It will:
 - Call the product "revolutionary", "seamless" and "game-changing"
 - Invent a user count, a benchmark or a testimonial to fill a gap
@@ -47,7 +47,10 @@ npx @tansuasici/agentic-marketing-kit init
 Installed it as `claude-marketing-kit`? That was this kit's name up to 0.2.0.
 Run the command above with `--upgrade`.
 
-Then start a Claude Code session and run `/brief`: Claude reads the repo and
+The rules and hooks run in Claude Code. Other agents can use
+[the skills alone](#for-codex-antigravity-and-other-agents-skills-only).
+
+Then start a session and run `/brief`: your agent reads the repo and
 fills `MARKETING_MAP.md` (Product, Audience, Positioning, Voice) with you, one
 section at a time. The map is read first every session.
 
@@ -74,13 +77,13 @@ hooks; run `/reload-plugins` to load them.
 
 The plugin brings the skills, agents and hooks. The kit's `CLAUDE.md` rules
 don't load and nothing is added to your repo; at session start a hook tells
-Claude where the `MARKETING_MAP.md` template is. To get the rules and the map in
-your repo, use npx or the clone.
+your agent where the `MARKETING_MAP.md` template is. To get the rules and the
+map in your repo, use npx or the clone.
 
 ### For Codex, Antigravity and other agents (skills only)
 
-Agents that read skills from `.agents/skills/` can use the kit's skills without
-Claude Code. One command, in any project:
+Agents that read skills from `.agents/skills/` can use the kit's skills on
+their own. One command, in any project:
 
 ```bash
 npx @tansuasici/agentic-marketing-kit init --skills-only
@@ -130,13 +133,13 @@ even its empty templates.
 
 Requirements: bash, git and python3 (Node 18+ for npx).
 
-### Next to another Claude kit
+### Next to another Agentic kit
 
 The Design, Code and Research kits use the same `CLAUDE.md` and the same hook
 names, so two full installs can't share a folder (`--skills-only` can). `install.sh` and `uninstall.sh` stop
 and change nothing when they find one of those kits in the target folder.
 
-Install this kit into a subfolder instead, and open Claude Code in that
+Install this kit into a subfolder instead, and start your session in that
 subfolder:
 
 ```bash

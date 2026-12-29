@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "marketing-kit",
-  "description": "Marketing discipline kit for Claude Code: Research → Position → Create → Gate → Measure, with a marketing map, claim and slop gates, and approval before anything is published.",
+  "description": "Market your own product with an AI agent: claims need a source, drafts are written per channel, and nothing is published without your approval.",
   "version": "0.2.1",
   "author": {
     "name": "tansuasici",
