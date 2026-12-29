@@ -33,7 +33,7 @@ Strongest first. Use the strongest one available, and name it in the Source colu
 4. **A public metric with a link.** GitHub stars, npm weekly downloads. Record the value and the date; it goes stale.
 5. **A customer's own words.** Verbatim, with where it was said (issue #, review URL, call date) and whether they agreed to be quoted publicly.
 
-Not proof: a plan, a roadmap item, "it should be", a competitor's marketing page about itself, a number Claude estimated, a quote reworded to sound better.
+Not proof: a plan, a roadmap item, "it should be", a competitor's marketing page about itself, a number the agent estimated, a quote reworded to sound better.
 
 ---
 
