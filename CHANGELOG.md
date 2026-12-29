@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.2.2](https://github.com/tansuasici/agentic-marketing-kit/compare/v0.2.1...v0.2.2) (2026-12-29)
+
+
+### Features
+
+* record the version of a --skills-only install ([#54](https://github.com/tansuasici/agentic-marketing-kit/issues/54)) ([1c25b7e](https://github.com/tansuasici/agentic-marketing-kit/commit/1c25b7e91e816827c0f1e510fc3511da9c0e7990))
+
+
+### Bug Fixes
+
+* **plugin:** keep old installs working after the plugin rename ([#52](https://github.com/tansuasici/agentic-marketing-kit/issues/52)) ([0e5d3ad](https://github.com/tansuasici/agentic-marketing-kit/commit/0e5d3ad1bb448bc484cd26baea77761ef7ac13bf))
+
 ## [0.2.1](https://github.com/tansuasici/agentic-marketing-kit/compare/v0.2.0...v0.2.1) (2026-12-29)
 
 The first version under the new name. The npm package is now `@tansuasici/agentic-marketing-kit`; the short command `cmk` and the plugin name `marketing-kit` stay the same.
