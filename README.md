@@ -4,7 +4,7 @@
 
 <h1 align="center">Agentic Marketing Kit</h1>
 
-<p align="center">Drop-in templates that make Claude Code market a developer product like the person who built it: claims backed by evidence, drafts written for one channel at a time, nothing published without your approval.</p>
+<p align="center">Market your own product with an AI agent: claims need a source, drafts are written per channel, and nothing is published without your approval.</p>
 
 <p align="center">
   <a href="https://github.com/tansuasici/agentic-marketing-kit/blob/main/CHANGELOG.md">Changelog</a>
@@ -46,6 +46,9 @@ npx @tansuasici/agentic-marketing-kit init
 
 Installed it as `claude-marketing-kit`? That was this kit's name up to 0.2.0.
 Run the command above with `--upgrade`.
+
+The kit is built for Claude Code: the rules and hooks run only there. Other
+agents can use [the skills alone](#for-codex-antigravity-and-other-agents-skills-only).
 
 Then start a Claude Code session and run `/brief`: Claude reads the repo and
 fills `MARKETING_MAP.md` (Product, Audience, Positioning, Voice) with you, one
