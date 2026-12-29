@@ -90,10 +90,10 @@ npx @tansuasici/agentic-marketing-kit init --skills-only
 ```
 
 It writes the 15 skills to `.agents/skills/`, the guides and two counting scripts
-they use to `.agents/kits/marketing-kit/`, and `MARKETING_MAP.md` if you don't
-have one. It never touches `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/` or
-`linear.md`, and it works next to the other kits. Then ask your agent to use the
-`brief` skill.
+they use to `.agents/kits/marketing-kit/`, with the installed version number in
+its `VERSION` file, and `MARKETING_MAP.md` if you don't have one. It never
+touches `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/` or `linear.md`, and it
+works next to the other kits. Then ask your agent to use the `brief` skill.
 
 **There are no hooks in this mode, so nothing blocks an unsourced claim or a
 send.** The skills carry the rules instead: `social-publish` shows the exact
@@ -103,7 +103,7 @@ on for a scheduler connector.
 
 - `slop-audit` is installed as `marketing-slop-audit`, because the Design Kit has a skill with the same name.
 - A skill folder that isn't this kit's is never replaced; the installer warns and skips that skill.
-- `init --skills-only --upgrade` updates the kit's files and keeps any you changed. `--dry-run` shows what would happen.
+- `init --skills-only --upgrade` updates the kit's files and the version number, and keeps any file you changed. `--dry-run` shows what would happen.
 - `uninstall --skills-only` removes only the files listed in `.agents/kits/marketing-kit/manifest`, and keeps any you changed.
 
 From a clone: `bash ~/agentic-marketing-kit/install.sh "$PWD" --skills-only`.
