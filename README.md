@@ -63,7 +63,7 @@ bash ~/agentic-marketing-kit/install.sh "$PWD"
 Inside Claude Code:
 
 ```
-/plugin marketplace add tansuasici/claude-plugins
+/plugin marketplace add tansuasici/agentic-plugins
 /plugin install marketing-kit@tansuasici
 ```
 
