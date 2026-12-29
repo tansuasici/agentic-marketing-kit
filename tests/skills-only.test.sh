@@ -195,6 +195,37 @@ d=$(fresh_dir); install "$d" --skills-only >/dev/null
 uninstall "$d" --force --keep-project >/dev/null
 check "--keep-project keeps an untouched map" same "$(cd "$d" && find . -type f)" "./MARKETING_MAP.md"
 
+echo "the version file"
+NUM=$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')
+VER="$HOME_REL/VERSION"
+K="$work/oldkit"; mkdir "$K"   # an older kit: another number, one doc that differs
+tar cf - install.sh uninstall.sh skills-only .claude agent_docs MARKETING_MAP.md VERSION | (cd "$K" && tar xf -)
+echo "0.1.9 # x-release-please-version" > "$K/VERSION"
+echo "older text" >> "$K/agent_docs/copywriting.md"
+d=$(fresh_dir); bash "$K/install.sh" "$d" --skills-only >/dev/null
+check "holds the number only" same "$(od -c < "$d/$VER")" "$(echo 0.1.9 | od -c)"
+check "is in the manifest" grep -q "  $VER\$" "$d/$HOME_REL/manifest"
+before=$(snapshot "$d")
+install "$d" --skills-only >/dev/null
+check "a plain run from a newer kit keeps the number and the older files" same "$(snapshot "$d")" "$before"
+install "$d" --skills-only --upgrade --dry-run >/dev/null
+check "--upgrade --dry-run changes nothing" same "$(snapshot "$d")" "$before"
+install "$d" --skills-only --upgrade >/dev/null
+check "--upgrade writes the new number" grep -qxF "$NUM" "$d/$VER"
+uninstall "$d" --skills-only --force >/dev/null
+check "uninstall leaves an empty folder" same "$(ls -A "$d")" ""
+
+# 0.2.1 and earlier wrote no version file
+d=$(fresh_dir); bash "$K/install.sh" "$d" --skills-only >/dev/null
+rm "$d/$VER"; grep -v "  $VER\$" "$d/$HOME_REL/manifest" > "$work/m"; cp "$work/m" "$d/$HOME_REL/manifest"
+before=$(snapshot "$d")
+install "$d" --skills-only >/dev/null
+check "a plain run doesn't guess a missing number" same "$(snapshot "$d")" "$before"
+install "$d" --skills-only --upgrade >/dev/null
+check "--upgrade adds it" grep -qxF "$NUM" "$d/$VER"
+d=$(fresh_dir); install "$d" >/dev/null
+check "a full install doesn't get the file" gone "$d/.agents"
+
 echo "paths that lead outside"
 d=$(fresh_dir); mkdir -p "$d/.claude/skills" "$d/.agents"; ln -s ../.claude/skills "$d/.agents/skills"
 before=$(snapshot "$d"); install "$d" --skills-only >/dev/null; code=$?
@@ -224,6 +255,12 @@ if command -v node >/dev/null 2>&1; then
   check "cmk init --skills-only installs" has "$d/$HOME_REL/manifest"
   (cd "$d" && node "$KIT/bin/agentic-marketing-kit.js" uninstall --skills-only --force) >/dev/null 2>&1
   check "cmk uninstall --skills-only leaves an empty folder" same "$(ls -A "$d")" ""
+fi
+if command -v npm >/dev/null 2>&1; then
+  mkdir "$work/npm"; d=$(fresh_dir)
+  (cd "$work/npm" && npm pack --silent --ignore-scripts "$KIT" && tar xzf ./*.tgz) >/dev/null 2>&1
+  (cd "$d" && node "$work/npm/package/bin/agentic-marketing-kit.js" init --skills-only) >/dev/null 2>&1
+  check "the npm package installs the skills with the version" grep -qxF "$NUM" "$d/$VER"
 fi
 check "the npm package ships skills-only/" grep -q '"skills-only/"' package.json
 

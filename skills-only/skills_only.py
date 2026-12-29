@@ -6,7 +6,7 @@ Installs the kit's skills for agents that read .agents/skills/ (Codex,
 Antigravity and others), with no hooks, agents or CLAUDE.md. Writes only:
 
   .agents/skills/<skill>/SKILL.md
-  .agents/kits/marketing-kit/   agent_docs/, lib/ (two counters), manifest
+  .agents/kits/marketing-kit/   agent_docs/, lib/ (two counters), VERSION, manifest
   MARKETING_MAP.md              from the template, only if there is none
 
 The skills are written for Claude Code, so build() adapts them: paths, hook
@@ -27,6 +27,7 @@ import sys
 KIT_HOME = ".agents/kits/marketing-kit"
 SKILLS = ".agents/skills"
 MANIFEST = KIT_HOME + "/manifest"
+VERSION = KIT_HOME + "/VERSION"
 MAP = "MARKETING_MAP.md"
 # Skill names that another kit also uses get this kit's prefix, always.
 RENAME = {"slop-audit": "marketing-slop-audit"}
@@ -199,6 +200,8 @@ def build(kit):
             out[f"{KIT_HOME}/agent_docs/{name}"] = adapt(f"agent_docs/{name}", read(f"{kit}/agent_docs/{name}"))
     for name in HELPERS:
         out[f"{KIT_HOME}/lib/{name}"] = adapt(f"lib/{name}", read(f"{kit}/.claude/hooks/lib/{name}"))
+    # The number only; the kit's own file has a release-please comment after it.
+    out[VERSION] = read(f"{kit}/VERSION").split()[0] + "\n"
     return out
 
 
@@ -271,6 +274,9 @@ def install(kit, target, upgrade, dry):
     template = adapt(MAP, read(f"{kit}/{MAP}"))
     old = load_manifest(target)
     check_links(target, list(files) + [MANIFEST] + list(old))
+    # A plain re-run keeps older skills, so it can't tell which number fits them.
+    if not upgrade and os.path.isfile(os.path.join(target, MANIFEST)) and not os.path.lexists(os.path.join(target, VERSION)):
+        del files[VERSION]
     new, warnings, changed = {}, [], 0
     say = (lambda verb, rel: print(f"  would {verb}  {rel}")) if dry else (
         lambda verb, rel: print(f"  {verb}  {rel}"))
