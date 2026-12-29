@@ -32,5 +32,8 @@
       "homepage": "https://agenticmarketingkit.tansuasici.com",
       "license": "MIT"
     }
-  ]
+  ],
+  "renames": {
+    "claude-marketing-kit": "agentic-marketing-kit"
+  }
 }
