@@ -1,6 +1,6 @@
 {
   "name": "@tansuasici/agentic-marketing-kit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Drop-in kit that makes Claude Code market a product like a disciplined marketer: no unsourced claims, no AI-sounding copy, nothing published without approval",
   "license": "MIT",
   "repository": {

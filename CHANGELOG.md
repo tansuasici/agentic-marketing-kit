@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.2.1](https://github.com/tansuasici/agentic-marketing-kit/compare/v0.2.0...v0.2.1) (2026-12-29)
+
+The first version under the new name. The npm package is now `@tansuasici/agentic-marketing-kit`; the short command `cmk` and the plugin name `marketing-kit` stay the same.
+
+
+### Features
+
+* install the skills alone for other agents, and keep your own files on uninstall ([#46](https://github.com/tansuasici/agentic-marketing-kit/issues/46)) ([7936a54](https://github.com/tansuasici/agentic-marketing-kit/commit/7936a54409fb85e41bad922a1e45502e10abe10c))
+* rename the kit from Claude Marketing Kit to Agentic Marketing Kit ([#49](https://github.com/tansuasici/agentic-marketing-kit/issues/49)) ([cad9608](https://github.com/tansuasici/agentic-marketing-kit/commit/cad9608b255b4116facf5b847c1eda16b2cf5ee4))
+
+
+### Bug Fixes
+
+* **hooks:** block dangerous commands however long the text is ([#48](https://github.com/tansuasici/agentic-marketing-kit/issues/48)) ([073c3cc](https://github.com/tansuasici/agentic-marketing-kit/commit/073c3cce7d92e2846586d1fd5821b2e044d7531a))
+* **install:** keep the user's files on --upgrade and --force ([#47](https://github.com/tansuasici/agentic-marketing-kit/issues/47)) ([e335020](https://github.com/tansuasici/agentic-marketing-kit/commit/e3350201a03de52498cb796e89351bcddf93f51e))
+* **uninstall:** remove the empty linear.md that 0.2.0 wrote ([#49](https://github.com/tansuasici/agentic-marketing-kit/issues/49)) ([cad9608](https://github.com/tansuasici/agentic-marketing-kit/commit/cad9608b255b4116facf5b847c1eda16b2cf5ee4))
+
 ## [0.2.0](https://github.com/tansuasici/claude-marketing-kit/compare/v0.1.1...v0.2.0) (2026-11-11)
 
 
