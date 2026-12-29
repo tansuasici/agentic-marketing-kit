@@ -13,6 +13,8 @@
 #   --dry-run     Print what would happen; change nothing
 #   --force       Replace existing kit-managed files (the overlay is never
 #                 overwritten; .claude/settings.json is merged, not replaced)
+#                 Neither flag touches a CLAUDE.md that isn't the kit's. Any
+#                 other file that differs is saved to .kit-backup/ first.
 #   --skills-only Install only the skills, under .agents/, for agents other than
 #                 Claude Code. No hooks, no CLAUDE.md; works next to other kits.
 #                 Takes --upgrade and --dry-run. See skills-only/skills_only.py
@@ -30,7 +32,7 @@ while [ $# -gt 0 ]; do
     --dry-run) DRYRUN=1; shift ;;
     --force) FORCE=1; shift ;;
     --skills-only) SKILLS_ONLY=1; shift ;;
-    -h|--help) sed -n '2,19p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,21p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -73,6 +75,27 @@ for pair in DESIGN_MAP.md:.claude/hooks/motion-gate.sh .claude/hooks/secret-scan
 done
 
 say() { printf '%s\n' "$1"; }
+
+# The installer keeps no record of what it wrote, so a file that differs from the
+# kit's copy may be an older version or the user's own work. backup FROM REL saves
+# it to this run's .kit-backup/<UTC time>/, which ignores itself in git.
+BACKUP_DIR=""
+backup() {
+  if [ -z "$BACKUP_DIR" ]; then
+    local stamp n=1
+    stamp=".kit-backup/$(date -u +%Y%m%dT%H%M%SZ)"
+    BACKUP_DIR="$stamp"
+    while [ -e "$TARGET/$BACKUP_DIR" ]; do n=$((n + 1)); BACKUP_DIR="$stamp-$n"; done
+    mkdir -p "$TARGET/$BACKUP_DIR"
+    [ -e "$TARGET/.kit-backup/.gitignore" ] || printf '*\n' > "$TARGET/.kit-backup/.gitignore"
+  fi
+  mkdir -p "$(dirname "$TARGET/$BACKUP_DIR/$2")"
+  cp -p "$1" "$TARGET/$BACKUP_DIR/$2"
+}
+
+# Every version of the kit's CLAUDE.md has this heading; no other kit's does.
+kit_claude_md() { grep -qx '## Cardinal Rule: True and Specific' "$1" 2>/dev/null; }
+
 do_cp() {  # do_cp SRC_REL [overlay]  (file or dir); overlay files are never replaced; honors --dry-run
   local rel="$1" overlay="${2:-0}"
   local from="$SRC/$rel" to="$TARGET/$rel"
@@ -85,13 +108,22 @@ do_cp() {  # do_cp SRC_REL [overlay]  (file or dir); overlay files are never rep
   if [ "$overlay" = "1" ] && [ -e "$to" ]; then
     say "  skip (overlay, kept)   $rel"; return 0
   fi
+  if [ "$rel" = "CLAUDE.md" ] && [ -e "$to" ] && ! kit_claude_md "$to"; then
+    say "  skip (yours, kept)     $rel"; return 0
+  fi
   if [ -e "$to" ] && [ "$FORCE" = "0" ] && [ "$UPGRADE" = "0" ]; then
     say "  exists (use --force / --upgrade to replace)  $rel"; return 0
   fi
-  if [ "$DRYRUN" = "1" ]; then say "  would copy  $rel"; return 0; fi
+  local differs=0
+  if [ -e "$to" ] && ! cmp -s "$from" "$to"; then differs=1; fi
+  if [ "$DRYRUN" = "1" ]; then
+    if [ "$differs" = "1" ]; then say "  would replace, saving the old one to .kit-backup/  $rel"; else say "  would copy  $rel"; fi
+    return 0
+  fi
+  if [ "$differs" = "1" ]; then backup "$to" "$rel"; fi
   mkdir -p "$(dirname "$to")"
   cp "$from" "$to"
-  say "  copied  $rel"
+  if [ "$differs" = "1" ]; then say "  replaced  $rel (old one: $BACKUP_DIR/$rel)"; else say "  copied  $rel"; fi
 }
 
 say ""
@@ -115,6 +147,9 @@ if [ ! -e "$TARGET/$SETTINGS" ]; then
 elif [ "$DRYRUN" = "1" ]; then
   say "  would merge kit hooks into  $SETTINGS"
 elif command -v python3 >/dev/null 2>&1; then
+  SETTINGS_BEFORE="$(mktemp)"
+  trap 'rm -f "$SETTINGS_BEFORE"' EXIT
+  cp -p "$TARGET/$SETTINGS" "$SETTINGS_BEFORE"
   if python3 - "$SRC/$SETTINGS" "$TARGET/$SETTINGS" <<'PY'
 import json, sys
 kit = json.load(open(sys.argv[1]))
@@ -133,7 +168,10 @@ if json.dumps(user, sort_keys=True) != before:
         json.dump(user, f, indent=2)
         f.write("\n")
 PY
-  then say "  merged kit hooks into  $SETTINGS"
+  then
+    if cmp -s "$SETTINGS_BEFORE" "$TARGET/$SETTINGS"; then say "  kit hooks already in  $SETTINGS"
+    else backup "$SETTINGS_BEFORE" "$SETTINGS"; say "  merged kit hooks into  $SETTINGS (old one: $BACKUP_DIR/$SETTINGS)"
+    fi
   else say "  WARNING: could not parse $SETTINGS; add the \"hooks\" block from $SRC/$SETTINGS by hand"
   fi
 else
@@ -141,9 +179,9 @@ else
 fi
 
 # CLAUDE.md that isn't the kit's means the kit's rules never load.
-if [ -e "$TARGET/CLAUDE.md" ] && ! cmp -s "$SRC/CLAUDE.md" "$TARGET/CLAUDE.md" && [ "$FORCE" = "0" ] && [ "$UPGRADE" = "0" ]; then
+if [ -e "$TARGET/CLAUDE.md" ] && ! kit_claude_md "$TARGET/CLAUDE.md"; then
   say "  WARNING: your own CLAUDE.md was kept, so the kit's rules will not load."
-  say "           Move your rules into CLAUDE.project.md, then rerun with --force."
+  say "           To use them, move your CLAUDE.md to CLAUDE.project.md, then rerun this."
 fi
 
 # Project overlay (never overwritten once it exists)
@@ -180,6 +218,7 @@ if [ "$GITIGNORE" = "1" ] && [ "$DRYRUN" = "0" ]; then
 fi
 
 say ""
+[ -n "$BACKUP_DIR" ] && { say "The files this run replaced are in $BACKUP_DIR/. Check them for your own edits."; say ""; }
 say "Done. Next steps:"
 say "  1. Start a Claude Code session; session-start.sh reports the marketing map state."
 say "  2. Fill in MARKETING_MAP.md: product, audience, positioning, voice, evidence, channels."
