@@ -101,8 +101,8 @@ From a clone: `bash ~/claude-marketing-kit/install.sh "$PWD" --skills-only`.
 
 | Flag | Description |
 |------|-------------|
-| `--upgrade` | Update kit-managed files |
-| `--force` | Replace kit files that already exist |
+| `--upgrade` | Update kit-managed files; one that differs is saved to `.kit-backup/` first |
+| `--force` | Replace kit files that already exist, with the same backup |
 | `--gitignore` | Keep the kit out of your repo |
 | `--dry-run` | Print what would happen; change nothing |
 | `--skills-only` | Install only the skills, under `.agents/`; takes `--upgrade` and `--dry-run` |
@@ -110,8 +110,10 @@ From a clone: `bash ~/claude-marketing-kit/install.sh "$PWD" --skills-only`.
 These work with `npx @tansuasici/claude-marketing-kit init` and with
 `install.sh`.
 
-Your overlay (`MARKETING_MAP.md`, `CLAUDE.project.md`, `linear.md`) is never
-overwritten. `npx @tansuasici/claude-marketing-kit uninstall` (or
+Your overlay (`MARKETING_MAP.md`, `CLAUDE.project.md`, `linear.md`) and a
+`CLAUDE.md` that isn't the kit's are never overwritten. With your own
+`CLAUDE.md` the kit's rules don't load: to use them, move yours to
+`CLAUDE.project.md` and run the installer again. `npx @tansuasici/claude-marketing-kit uninstall` (or
 `bash ~/claude-marketing-kit/uninstall.sh "$PWD"` from a clone) asks first, then
 deletes the kit's files that are still identical to its own copy. A file that
 differs, such as a `CLAUDE.md` you already had, is kept and listed.
