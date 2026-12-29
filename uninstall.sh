@@ -4,8 +4,9 @@
 #
 #   bash uninstall.sh [TARGET_DIR] [flags]
 #
-# Removes only the files the kit installs (listed from this kit checkout), so
-# your own skills, agents and hooks under .claude/ stay.
+# Removes the files the kit installs, and only while they are still identical to
+# this checkout's copy: install.sh leaves a file you already had, so a different
+# CLAUDE.md, skill or hook under the same name may be yours. It is kept and listed.
 #
 # Flags:
 #   --dry-run        Show what would be removed; change nothing
@@ -25,7 +26,7 @@ while [ $# -gt 0 ]; do
     --keep-project) KEEP_PROJECT=1; shift ;;
     --force) FORCE=1; shift ;;
     --skills-only) SKILLS_ONLY=1; shift ;;
-    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,18p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -63,12 +64,17 @@ for pair in DESIGN_MAP.md:.claude/hooks/motion-gate.sh .claude/hooks/secret-scan
 done
 
 # Kit-managed files, file by file, from the kit's own tree.
-to_remove=( "CLAUDE.md" )
-while IFS= read -r f; do to_remove+=( "${f#"$SRC"/}" ); done < <(
+to_remove=(); changed=()
+add() {
+  [ -e "$TARGET/$1" ] || return 0
+  if cmp -s "$SRC/$1" "$TARGET/$1"; then to_remove+=( "$1" ); else changed+=( "$1" ); fi
+}
+add "CLAUDE.md"
+while IFS= read -r f; do add "${f#"$SRC"/}"; done < <(
   find "$SRC/.claude/agents" "$SRC/.claude/hooks" "$SRC/.claude/skills" -type f 2>/dev/null | sort
 )
 if [ -d "$SRC/agent_docs" ]; then
-  while IFS= read -r f; do to_remove+=( "${f#"$SRC"/}" ); done < <(find "$SRC/agent_docs" -type f | sort)
+  while IFS= read -r f; do add "${f#"$SRC"/}"; done < <(find "$SRC/agent_docs" -type f | sort)
 fi
 if [ "$KEEP_PROJECT" = "0" ]; then
   to_remove+=( "CLAUDE.project.md" "linear.md" )
@@ -91,9 +97,12 @@ echo "Claude Marketing Kit uninstall → $TARGET"
 [ "$DRYRUN" = "1" ] && echo "  (dry run)"
 echo ""
 n=0
-for rel in "${to_remove[@]}"; do
+for rel in ${to_remove[@]+"${to_remove[@]}"}; do
   [ -e "$TARGET/$rel" ] || continue
   echo "  remove  $rel"; n=$((n + 1))
+done
+for rel in ${changed[@]+"${changed[@]}"}; do
+  echo "  keep    $rel (not this version of the kit's file: yours, edited, or from another version; delete it by hand if you don't need it)"
 done
 [ -n "$SETTINGS_NOTE" ] && echo "$SETTINGS_NOTE"
 [ -e "$SKILLS_MANIFEST" ] && echo "  keep    .agents/ and MARKETING_MAP.md (rerun with --skills-only to remove those skills)"
@@ -106,7 +115,7 @@ if [ "$FORCE" = "0" ]; then
   case "$ans" in y|Y|yes) ;; *) echo "Aborted."; exit 0 ;; esac
 fi
 
-for rel in "${to_remove[@]}"; do rm -f "${TARGET:?}/$rel"; done
+for rel in ${to_remove[@]+"${to_remove[@]}"}; do rm -f "${TARGET:?}/$rel"; done
 rm -rf "${TARGET:?}/.hook-state"
 # Drop directories the kit created, but only once they are empty.
 find "$TARGET/.claude" "$TARGET/agent_docs" -depth -type d -empty -delete 2>/dev/null || true

@@ -113,8 +113,9 @@ These work with `npx @tansuasici/claude-marketing-kit init` and with
 Your overlay (`MARKETING_MAP.md`, `CLAUDE.project.md`, `linear.md`) is never
 overwritten. `npx @tansuasici/claude-marketing-kit uninstall` (or
 `bash ~/claude-marketing-kit/uninstall.sh "$PWD"` from a clone) asks first, then
-deletes only the files the kit installed; `--keep-project` also keeps the
-overlay.
+deletes the kit's files that are still identical to its own copy. A file that
+differs, such as a `CLAUDE.md` you already had, is kept and listed.
+`--keep-project` also keeps the overlay, which is deleted otherwise.
 
 Requirements: bash, git and python3 (Node 18+ for npx).
 
