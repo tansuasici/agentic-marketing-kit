@@ -6,6 +6,7 @@
 // invoked via npx or a git clone.
 //
 //   npx @tansuasici/claude-marketing-kit init [--upgrade|--gitignore|--dry-run|--force]
+//   npx @tansuasici/claude-marketing-kit init --skills-only [--upgrade|--dry-run]
 //   npx @tansuasici/claude-marketing-kit skills
 //   npx @tansuasici/claude-marketing-kit --version
 //
@@ -87,7 +88,8 @@ switch (cmd) {
 
 Usage:
   cmk init [--upgrade|--gitignore|--dry-run|--force]   Install the kit into the current dir
-  cmk uninstall [--dry-run|--keep-project]              Remove the kit's files from the current dir
+  cmk init --skills-only [--upgrade|--dry-run]          Install only the skills, under .agents/, for other agents
+  cmk uninstall [--skills-only|--dry-run|--keep-project] Remove the kit's files from the current dir
   cmk skills                                            List available /skills
   cmk --version                                         Print version
 

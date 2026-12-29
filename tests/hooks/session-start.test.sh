@@ -89,8 +89,9 @@ out=$(start "$filled")
 expect_has "open Now items are listed" "$out" "linear.md → Now:" "- [ ] one" "- [ ] five"
 expect_lacks "done, past-five and Next items are not" "$out" "- [x] done" "- [ ] six" "- [ ] later"
 
-expect_has "plugin install points at the plugin's docs" "$(start "$empty" "/plugin/root")" "Kit runs as a plugin" "/plugin/root/agent_docs/"
-expect_lacks "no plugin note without CLAUDE_PLUGIN_ROOT" "$(start "$empty")" "Kit runs as a plugin"
+expect_has "plugin install points at the plugin's docs" "$(start "$empty" "/plugin/root")" "Kit runs as a plugin" "/plugin/root/agent_docs/" \
+  "own AGENTS.md and CLAUDE.md rules win" "instead of linear.md"
+expect_lacks "no plugin note without CLAUDE_PLUGIN_ROOT" "$(start "$empty")" "Kit runs as a plugin" "rules win"
 
 # ---- git and state -----------------------------------------------------------
 

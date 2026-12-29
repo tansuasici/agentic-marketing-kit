@@ -11,17 +11,21 @@
 #   --dry-run        Show what would be removed; change nothing
 #   --keep-project   Preserve overlay (CLAUDE.project.md, MARKETING_MAP.md, linear.md)
 #   --force          Remove without confirmation
+#   --skills-only    Remove a --skills-only install: the files its manifest
+#                    lists, except the ones you changed. Assumed when that is
+#                    the only install here.
 #
 set -euo pipefail
 
 SRC="$(cd "$(dirname "$0")" && pwd)"
-TARGET="$PWD"; DRYRUN=0; KEEP_PROJECT=0; FORCE=0
+TARGET="$PWD"; DRYRUN=0; KEEP_PROJECT=0; FORCE=0; SKILLS_ONLY=0
 while [ $# -gt 0 ]; do
   case "$1" in
     --dry-run) DRYRUN=1; shift ;;
     --keep-project) KEEP_PROJECT=1; shift ;;
     --force) FORCE=1; shift ;;
-    -h|--help) sed -n '2,14p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    --skills-only) SKILLS_ONLY=1; shift ;;
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     -*) echo "Unknown flag: $1" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -31,6 +35,19 @@ TARGET="$(cd "$TARGET" 2>/dev/null && pwd || echo "$TARGET")"
 if [ "$SRC" = "$TARGET" ]; then
   echo "uninstall: refusing to uninstall the kit from its own checkout." >&2
   exit 2
+fi
+
+# Without this kit's hooks here, a plain uninstall would delete a CLAUDE.md that
+# isn't the kit's.
+SKILLS_MANIFEST="$TARGET/.agents/kits/marketing-kit/manifest"
+if [ -e "$SKILLS_MANIFEST" ] && [ ! -e "$TARGET/.claude/hooks/claim-scan.sh" ]; then SKILLS_ONLY=1; fi
+if [ "$SKILLS_ONLY" = "1" ]; then
+  command -v python3 >/dev/null 2>&1 || { echo "uninstall: --skills-only needs python3." >&2; exit 2; }
+  args=(uninstall "$SRC" "$TARGET")
+  [ "$DRYRUN" = "1" ] && args+=(--dry-run)
+  [ "$FORCE" = "1" ] && args+=(--force)
+  [ "$KEEP_PROJECT" = "1" ] && args+=(--keep-project)
+  exec python3 "$SRC/skills-only/skills_only.py" "${args[@]}"
 fi
 
 # Files are removed by name, and another Claude kit uses the same names for its
@@ -53,7 +70,11 @@ while IFS= read -r f; do to_remove+=( "${f#"$SRC"/}" ); done < <(
 if [ -d "$SRC/agent_docs" ]; then
   while IFS= read -r f; do to_remove+=( "${f#"$SRC"/}" ); done < <(find "$SRC/agent_docs" -type f | sort)
 fi
-[ "$KEEP_PROJECT" = "0" ] && to_remove+=( "CLAUDE.project.md" "MARKETING_MAP.md" "linear.md" )
+if [ "$KEEP_PROJECT" = "0" ]; then
+  to_remove+=( "CLAUDE.project.md" "linear.md" )
+  # A --skills-only install next to this one still reads the map.
+  [ -e "$SKILLS_MANIFEST" ] || to_remove+=( "MARKETING_MAP.md" )
+fi
 
 # settings.json goes only if it is still exactly the kit's copy.
 SETTINGS_NOTE=""
@@ -75,6 +96,7 @@ for rel in "${to_remove[@]}"; do
   echo "  remove  $rel"; n=$((n + 1))
 done
 [ -n "$SETTINGS_NOTE" ] && echo "$SETTINGS_NOTE"
+[ -e "$SKILLS_MANIFEST" ] && echo "  keep    .agents/ and MARKETING_MAP.md (rerun with --skills-only to remove those skills)"
 [ -d "$TARGET/.hook-state" ] && echo "  remove  .hook-state/"
 [ "$n" = "0" ] && [ ! -d "$TARGET/.hook-state" ] && { echo "  nothing to remove"; exit 0; }
 

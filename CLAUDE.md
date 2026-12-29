@@ -105,7 +105,7 @@ When the user corrects a draft ("too salesy", "we'd never say that", "wrong audi
 ---
 
 ## Task Tracking
-Open work lives in **`linear.md`** (Now / Next / Later). It is the single task file; don't create `tasks/todo.md`.
+Open work lives in **`linear.md`** (Now / Next / Later). If the project's own rules name another place for tasks, use that instead; don't keep two lists.
 
 ---
 

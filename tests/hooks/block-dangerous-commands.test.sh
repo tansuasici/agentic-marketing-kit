@@ -131,6 +131,15 @@ allows 'echo x > "$OUT/landing.md"'
 out=$(printf '{"tool_name":"Write","tool_input":{"command":"git reset --hard"}}' | CLAUDE_PROJECT_DIR="$proj" "$HOOK" 2>&1); code=$?
 if [ "$code" -eq 0 ] && [ -z "$out" ]; then ok "non-Bash tools are ignored"; else bad "non-Bash tools are ignored" "  got exit=$code: $out"; fi
 
+nolib="$proj/nolib"; mkdir -p "$nolib"; cp "$HOOK" "$nolib/hook.sh"
+out=$(printf '{}' | "$nolib/hook.sh" 2>/dev/null); code=$?
+err=$(printf '{}' | "$nolib/hook.sh" 2>&1 >/dev/null)
+if [ "$code" -eq 2 ] && [ -z "$out" ] && [[ "$err" == *"cannot load .claude/hooks/lib/"* ]]; then
+  ok "missing lib/ fails closed, on stderr"
+else
+  bad "missing lib/ fails closed, on stderr" "  got exit=$code, stdout: $out, stderr: $err"
+fi
+
 run 'git reset --hard' >/dev/null
 if grep -q '"block-dangerous-commands"' "$proj/.hook-state/hook-firings.json" 2>/dev/null; then
   ok "a block bumps the firing counter"

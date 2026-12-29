@@ -29,6 +29,7 @@
     "bin/",
     "agents/",
     "hooks/",
+    "skills-only/",
     "agent_docs/",
     ".claude/",
     ".claude-plugin/",

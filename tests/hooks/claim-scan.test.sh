@@ -24,6 +24,8 @@ post() {
 
 # pre TOOL FILE TEXT_FILE [PROJECT_DIR] → "exit=N" then the hook's stderr.
 # TOOL is Write (content), Edit (new_string) or MultiEdit (edits[]).
+pre_stdout=$(mktemp)
+trap 'rm -f "$pre_stdout"' EXIT
 pre() {
   local tool="$1" file="$2" text="$3" dir="${4:-$KIT}" json code err
   json=$(python3 - "$tool" "$file" "$text" <<'PY'
@@ -40,7 +42,7 @@ else:
 print(json.dumps({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": ti}))
 PY
 )
-  err=$(printf '%s' "$json" | CLAUDE_PROJECT_DIR="$dir" "$HOOK" 2>&1 >/dev/null); code=$?
+  err=$(printf '%s' "$json" | CLAUDE_PROJECT_DIR="$dir" "$HOOK" 2>&1 >"$pre_stdout"); code=$?
   printf 'exit=%s\n%s' "$code" "$err"
 }
 
@@ -91,6 +93,7 @@ expect_empty "missing file is silent" "$(post "$FIX/does-not-exist.md")"
 
 out=$(pre Write "$FIX/x.md" "$FIX/testimonial.md")
 expect_has "attributed quote on next line blocks" "$out" "exit=2" "BLOCKED by claim-scan" "\"Jane Doe\"" "[SLOT: customer quote"
+expect_empty "the reason is on stderr only: on exit 2 Claude never sees stdout" "$(cat "$pre_stdout")"
 out=$(pre Edit "$FIX/x.md" "$FIX/testimonial-inline.md")
 expect_has "inline attribution in an Edit blocks" "$out" "exit=2" "\"Sam Lee\""
 out=$(pre MultiEdit "$FIX/x.md" "$FIX/blockquote.md")
