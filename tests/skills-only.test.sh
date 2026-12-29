@@ -200,6 +200,13 @@ d=$(fresh_dir); mkdir -p "$d/.claude/skills" "$d/.agents"; ln -s ../.claude/skil
 before=$(snapshot "$d"); install "$d" --skills-only >/dev/null; code=$?
 check "a linked .agents/skills is refused" same "$code" 2
 check "and nothing changed" same "$(snapshot "$d")" "$before"
+d=$(fresh_dir); mkdir -p "$d/.claude/skills"; ln -s .claude "$d/.agents"
+before=$(snapshot "$d"); install "$d" --skills-only >/dev/null; code=$?
+check "a linked .agents is refused" same "$code" 2
+check "and nothing changed there either" same "$(snapshot "$d")" "$before"
+d=$(fresh_dir); mkdir -p "$d/.claude/skills/brief" "$d/.agents/skills"; ln -s ../../.claude/skills/brief "$d/.agents/skills/brief"
+install "$d" --skills-only >/dev/null
+check "one linked skill folder is skipped, not written through" same "$(ls -A "$d/.claude/skills/brief")" ""
 d=$(fresh_dir); install "$d" --skills-only >/dev/null
 printf 'keep\n' > "$d/precious.txt"
 h=$(python3 -c 'import hashlib; print(hashlib.sha256(b"keep\n").hexdigest())')
