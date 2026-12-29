@@ -1,13 +1,13 @@
 {
-  "name": "@tansuasici/claude-marketing-kit",
+  "name": "@tansuasici/agentic-marketing-kit",
   "version": "0.2.0",
   "description": "Drop-in kit that makes Claude Code market a product like a disciplined marketer: no unsourced claims, no AI-sounding copy, nothing published without approval",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/tansuasici/claude-marketing-kit.git"
+    "url": "git+https://github.com/tansuasici/agentic-marketing-kit.git"
   },
-  "homepage": "https://claudemarketingkit.tansuasici.com",
+  "homepage": "https://agenticmarketingkit.tansuasici.com",
   "keywords": [
     "claude-code",
     "claude",
@@ -21,8 +21,8 @@
     "agent-config"
   ],
   "bin": {
-    "claude-marketing-kit": "bin/claude-marketing-kit.js",
-    "cmk": "bin/claude-marketing-kit.js"
+    "agentic-marketing-kit": "bin/agentic-marketing-kit.js",
+    "cmk": "bin/agentic-marketing-kit.js"
   },
   "files": [
     "assets/",

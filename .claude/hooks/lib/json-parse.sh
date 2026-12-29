@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# json-parse.sh — Shared JSON parsing for Claude Marketing Kit hooks
+# json-parse.sh — Shared JSON parsing for Agentic Marketing Kit hooks
 #
 # Usage: source this file after reading INPUT from stdin.
 #

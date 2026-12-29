@@ -44,7 +44,7 @@ Not proof: a plan, a roadmap item, "it should be", a competitor's marketing page
 ```
 | Claim | Source | Checked |
 |---|---|---|
-| Installs with one command | README Quick Start; `bin/claude-marketing-kit.js` | 2026-11-07 |
+| Installs with one command | README Quick Start; `bin/agentic-marketing-kit.js` | 2026-11-07 |
 | 38 s cold install on M2 | `time npx cmk init`, clean dir | 2026-11-07 |
 ```
 

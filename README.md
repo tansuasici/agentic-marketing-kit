@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Claude Marketing Kit" width="160">
+  <img src="assets/logo.png" alt="Agentic Marketing Kit" width="160">
 </p>
 
-<h1 align="center">Claude Marketing Kit</h1>
+<h1 align="center">Agentic Marketing Kit</h1>
 
 <p align="center">Drop-in templates that make Claude Code market a developer product like the person who built it: claims backed by evidence, drafts written for one channel at a time, nothing published without your approval.</p>
 
 <p align="center">
-  <a href="https://github.com/tansuasici/claude-marketing-kit/blob/main/CHANGELOG.md">Changelog</a>
+  <a href="https://github.com/tansuasici/agentic-marketing-kit/blob/main/CHANGELOG.md">Changelog</a>
 </p>
 
 <p align="center">
-  <a href="https://www.npmjs.com/package/@tansuasici/claude-marketing-kit"><img src="https://img.shields.io/npm/v/@tansuasici/claude-marketing-kit?color=0f766e" alt="npm version"></a>
+  <a href="https://www.npmjs.com/package/@tansuasici/agentic-marketing-kit"><img src="https://img.shields.io/npm/v/@tansuasici/agentic-marketing-kit?color=0f766e" alt="npm version"></a>
   <img src="https://img.shields.io/badge/license-MIT-0f766e" alt="MIT">
 </p>
 
@@ -41,8 +41,11 @@ The cardinal rule: **every claim traces back to a row in
 From your product repo:
 
 ```bash
-npx @tansuasici/claude-marketing-kit init
+npx @tansuasici/agentic-marketing-kit init
 ```
+
+Installed it as `claude-marketing-kit`? That was this kit's name up to 0.2.0.
+Run the command above with `--upgrade`.
 
 Then start a Claude Code session and run `/brief`: Claude reads the repo and
 fills `MARKETING_MAP.md` (Product, Audience, Positioning, Voice) with you, one
@@ -51,8 +54,8 @@ section at a time. The map is read first every session.
 ### From a clone
 
 ```bash
-git clone https://github.com/tansuasici/claude-marketing-kit ~/claude-marketing-kit
-bash ~/claude-marketing-kit/install.sh "$PWD"
+git clone https://github.com/tansuasici/agentic-marketing-kit ~/agentic-marketing-kit
+bash ~/agentic-marketing-kit/install.sh "$PWD"
 ```
 
 ### As a Claude Code plugin
@@ -75,7 +78,7 @@ Agents that read skills from `.agents/skills/` can use the kit's skills without
 Claude Code. One command, in any project:
 
 ```bash
-npx @tansuasici/claude-marketing-kit init --skills-only
+npx @tansuasici/agentic-marketing-kit init --skills-only
 ```
 
 It writes the 15 skills to `.agents/skills/`, the guides and two counting scripts
@@ -95,7 +98,7 @@ on for a scheduler connector.
 - `init --skills-only --upgrade` updates the kit's files and keeps any you changed. `--dry-run` shows what would happen.
 - `uninstall --skills-only` removes only the files listed in `.agents/kits/marketing-kit/manifest`, and keeps any you changed.
 
-From a clone: `bash ~/claude-marketing-kit/install.sh "$PWD" --skills-only`.
+From a clone: `bash ~/agentic-marketing-kit/install.sh "$PWD" --skills-only`.
 
 ### Installer options
 
@@ -107,14 +110,14 @@ From a clone: `bash ~/claude-marketing-kit/install.sh "$PWD" --skills-only`.
 | `--dry-run` | Print what would happen; change nothing |
 | `--skills-only` | Install only the skills, under `.agents/`; takes `--upgrade` and `--dry-run` |
 
-These work with `npx @tansuasici/claude-marketing-kit init` and with
+These work with `npx @tansuasici/agentic-marketing-kit init` and with
 `install.sh`.
 
 Your overlay (`MARKETING_MAP.md`, `CLAUDE.project.md`, `linear.md`) and a
 `CLAUDE.md` that isn't the kit's are never overwritten. With your own
 `CLAUDE.md` the kit's rules don't load: to use them, move yours to
-`CLAUDE.project.md` and run the installer again. `npx @tansuasici/claude-marketing-kit uninstall` (or
-`bash ~/claude-marketing-kit/uninstall.sh "$PWD"` from a clone) asks first, then
+`CLAUDE.project.md` and run the installer again. `npx @tansuasici/agentic-marketing-kit uninstall` (or
+`bash ~/agentic-marketing-kit/uninstall.sh "$PWD"` from a clone) asks first, then
 deletes the kit's files that are still identical to its own copy. A file that
 differs, such as a `CLAUDE.md` you already had, is kept and listed.
 The same goes for the overlay once you've written in it; `--keep-project` keeps
@@ -132,7 +135,7 @@ Install this kit into a subfolder instead, and open Claude Code in that
 subfolder:
 
 ```bash
-bash ~/claude-marketing-kit/install.sh "$PWD/marketing"
+bash ~/agentic-marketing-kit/install.sh "$PWD/marketing"
 cd marketing && claude
 ```
 
@@ -216,4 +219,4 @@ Releases follow [RELEASING.md](RELEASING.md).
 
 ## License
 
-MIT. See [LICENSE](https://github.com/tansuasici/claude-marketing-kit/blob/main/LICENSE).
+MIT. See [LICENSE](https://github.com/tansuasici/agentic-marketing-kit/blob/main/LICENSE).

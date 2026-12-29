@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# uninstall.sh — remove Claude Marketing Kit from a product repo
+# uninstall.sh — remove Agentic Marketing Kit from a product repo
 #
 #   bash uninstall.sh [TARGET_DIR] [flags]
 #
@@ -97,7 +97,7 @@ if [ -e "$TARGET/.claude/settings.json" ]; then
 fi
 
 echo ""
-echo "Claude Marketing Kit uninstall → $TARGET"
+echo "Agentic Marketing Kit uninstall → $TARGET"
 [ "$DRYRUN" = "1" ] && echo "  (dry run)"
 echo ""
 n=0

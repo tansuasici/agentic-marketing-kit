@@ -3,7 +3,7 @@
 # skills-only.test.sh — install.sh --skills-only, its upgrade and its uninstall
 #
 # Usage: bash tests/skills-only.test.sh
-#        DESIGN_KIT=/path/to/claude-design-kit bash tests/skills-only.test.sh
+#        DESIGN_KIT=/path/to/agentic-design-kit bash tests/skills-only.test.sh
 #
 # The design kit is faked by the files that make a normal install refuse; with
 # DESIGN_KIT set, its real installer runs too.
@@ -220,9 +220,9 @@ install "$d" --skills-only --force >/dev/null; code=$?
 check "--force is refused" same "$code" 2
 check "with nothing written" same "$(snapshot "$d")" ""
 if command -v node >/dev/null 2>&1; then
-  (cd "$d" && node "$KIT/bin/claude-marketing-kit.js" init --skills-only) >/dev/null 2>&1
+  (cd "$d" && node "$KIT/bin/agentic-marketing-kit.js" init --skills-only) >/dev/null 2>&1
   check "cmk init --skills-only installs" has "$d/$HOME_REL/manifest"
-  (cd "$d" && node "$KIT/bin/claude-marketing-kit.js" uninstall --skills-only --force) >/dev/null 2>&1
+  (cd "$d" && node "$KIT/bin/agentic-marketing-kit.js" uninstall --skills-only --force) >/dev/null 2>&1
   check "cmk uninstall --skills-only leaves an empty folder" same "$(ls -A "$d")" ""
 fi
 check "the npm package ships skills-only/" grep -q '"skills-only/"' package.json

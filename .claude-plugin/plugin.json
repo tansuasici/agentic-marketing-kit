@@ -7,8 +7,8 @@
     "name": "tansuasici",
     "url": "https://github.com/tansuasici"
   },
-  "repository": "https://github.com/tansuasici/claude-marketing-kit",
-  "homepage": "https://claudemarketingkit.tansuasici.com",
+  "repository": "https://github.com/tansuasici/agentic-marketing-kit",
+  "homepage": "https://agenticmarketingkit.tansuasici.com",
   "license": "MIT",
   "skills": [
     "./.claude/skills/"
