@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 //
-// claude-marketing-kit — npx entry point (cmk)
+// agentic-marketing-kit — npx entry point (cmk)
 //
 // Thin Node shim over install.sh, so the kit installs the same way whether
 // invoked via npx or a git clone.
 //
-//   npx @tansuasici/claude-marketing-kit init [--upgrade|--gitignore|--dry-run|--force]
-//   npx @tansuasici/claude-marketing-kit init --skills-only [--upgrade|--dry-run]
-//   npx @tansuasici/claude-marketing-kit skills
-//   npx @tansuasici/claude-marketing-kit --version
+//   npx @tansuasici/agentic-marketing-kit init [--upgrade|--gitignore|--dry-run|--force]
+//   npx @tansuasici/agentic-marketing-kit init --skills-only [--upgrade|--dry-run]
+//   npx @tansuasici/agentic-marketing-kit skills
+//   npx @tansuasici/agentic-marketing-kit --version
 //
 'use strict';
 
@@ -84,7 +84,7 @@ switch (cmd) {
   case '--help':
   case '-h':
   default:
-    console.log(`claude-marketing-kit ${version()}
+    console.log(`agentic-marketing-kit ${version()}
 
 Usage:
   cmk init [--upgrade|--gitignore|--dry-run|--force]   Install the kit into the current dir
@@ -93,6 +93,6 @@ Usage:
   cmk skills                                            List available /skills
   cmk --version                                         Print version
 
-Docs: https://claudemarketingkit.tansuasici.com`);
+Docs: https://agenticmarketingkit.tansuasici.com`);
     process.exit(cmd && !['--help', '-h'].includes(cmd) ? 2 : 0);
 }

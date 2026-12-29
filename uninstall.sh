@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# uninstall.sh — remove Claude Marketing Kit from a product repo
+# uninstall.sh — remove Agentic Marketing Kit from a product repo
 #
 #   bash uninstall.sh [TARGET_DIR] [flags]
 #
@@ -79,7 +79,9 @@ if [ -d "$SRC/agent_docs" ]; then
 fi
 if [ "$KEEP_PROJECT" = "0" ]; then
   add "CLAUDE.project.md"
-  add "linear.md" "templates/linear.md"
+  # The empty task list 0.2.0 and older wrote; an upgrade leaves it as it is.
+  if cmp -s "$SRC/templates/old/linear-0.2.0.md" "$TARGET/linear.md"; then to_remove+=( "linear.md" )
+  else add "linear.md" "templates/linear.md"; fi
   # A --skills-only install next to this one still reads the map.
   [ -e "$SKILLS_MANIFEST" ] || add "MARKETING_MAP.md"
 fi
@@ -95,7 +97,7 @@ if [ -e "$TARGET/.claude/settings.json" ]; then
 fi
 
 echo ""
-echo "Claude Marketing Kit uninstall → $TARGET"
+echo "Agentic Marketing Kit uninstall → $TARGET"
 [ "$DRYRUN" = "1" ] && echo "  (dry run)"
 echo ""
 n=0

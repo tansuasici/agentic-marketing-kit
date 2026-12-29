@@ -6,7 +6,7 @@ Actions can't run, do the same steps by hand. The versions and the CHANGELOG
 still come from release-please, so the two paths don't drift.
 
 Needs: Node 18+, the GitHub CLI signed in with push rights (`gh auth status`),
-and an npm account with publish rights on `@tansuasici/claude-marketing-kit`.
+and an npm account with publish rights on `@tansuasici/agentic-marketing-kit`.
 
 ## 1. Check main
 
@@ -23,7 +23,7 @@ Run it before every push while Actions are off, since nothing else runs them.
 ```bash
 npx release-please@17 release-pr \
   --token="$(gh auth token)" \
-  --repo-url=tansuasici/claude-marketing-kit \
+  --repo-url=tansuasici/agentic-marketing-kit \
   --config-file=release-please-config.json \
   --manifest-file=.release-please-manifest.json
 ```
@@ -42,7 +42,7 @@ from the merged commit:
 git checkout main && git pull
 npx release-please@17 github-release \
   --token="$(gh auth token)" \
-  --repo-url=tansuasici/claude-marketing-kit \
+  --repo-url=tansuasici/agentic-marketing-kit \
   --config-file=release-please-config.json \
   --manifest-file=.release-please-manifest.json
 ```
@@ -60,7 +60,7 @@ npm asks you to confirm in the browser (or for a one-time code). Then check that
 the registry and the plugin manifest agree:
 
 ```bash
-npm view @tansuasici/claude-marketing-kit version
+npm view @tansuasici/agentic-marketing-kit version
 jq -r .version .claude-plugin/plugin.json
 ```
 

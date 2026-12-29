@@ -98,7 +98,7 @@ EDITS = {
         ("- **The gate is not an obstacle.** If `publish-gate` or the permission prompt says no, stop and report it.",
          "- **A no is final.** If the user, a tool prompt or the connector says no, stop and report it."),
         ("With none, stop and point to the README's \"Social media and video\" section.",
-         "With none, stop and point to [the kit's README](https://github.com/tansuasici/claude-marketing-kit"
+         "With none, stop and point to [the kit's README](https://github.com/tansuasici/agentic-marketing-kit"
          "#social-media-and-video-opt-in): the user adds a scheduler's MCP server in their agent's own settings."),
         ("because an ID alone doesn't tell `publish-gate` which channel this is",
          "because an ID alone doesn't show which channel this is"),
@@ -400,7 +400,7 @@ def uninstall(target, dry, force, keep_project):
 def main(argv):
     action, kit, target, *flags = argv
     dry = "--dry-run" in flags
-    print(f"\nClaude Marketing Kit, skills only: {action} → {target}" + ("  (dry run)" if dry else "") + "\n")
+    print(f"\nAgentic Marketing Kit, skills only: {action} → {target}" + ("  (dry run)" if dry else "") + "\n")
     if action == "install":
         install(kit, target, "--upgrade" in flags, dry)
     else:

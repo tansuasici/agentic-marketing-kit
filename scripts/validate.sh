@@ -23,7 +23,7 @@ step "shellcheck"
 git ls-files -z '*.sh' | xargs -0 shellcheck
 
 step "hook tests"
-for t in tests/hooks/*.test.sh tests/install-other-kit.test.sh tests/skills-only.test.sh tests/install-user-files.test.sh; do
+for t in tests/hooks/*.test.sh tests/install-other-kit.test.sh tests/skills-only.test.sh tests/install-user-files.test.sh tests/upgrade-from-release.test.sh; do
   echo "-- $t"
   bash "$t"
 done

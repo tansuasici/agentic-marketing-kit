@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# install.sh — Claude Marketing Kit installer
+# install.sh — Agentic Marketing Kit installer
 #
 # Copies the kit into a product repo. Run from inside a kit checkout:
 #
@@ -42,7 +42,7 @@ TARGET="$(cd "$TARGET" 2>/dev/null && pwd || echo "$TARGET")"
 if [ "$SRC" = "$TARGET" ]; then
   echo "install: refusing to install the kit into itself ($SRC)." >&2
   echo "Run this from your product repo, pointing at a kit checkout:" >&2
-  echo "  bash /path/to/claude-marketing-kit/install.sh \"\$PWD\"" >&2
+  echo "  bash /path/to/agentic-marketing-kit/install.sh \"\$PWD\"" >&2
   exit 2
 fi
 
@@ -127,7 +127,7 @@ do_cp() {  # do_cp SRC_REL [overlay]  (file or dir); overlay files are never rep
 }
 
 say ""
-say "Claude Marketing Kit → $TARGET"
+say "Agentic Marketing Kit → $TARGET"
 say "  source: $SRC"
 [ "$DRYRUN" = "1" ] && say "  (dry run — no changes)"
 say ""

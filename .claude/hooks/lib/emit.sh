@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# emit.sh — Shared output helper for Claude Marketing Kit hooks
+# emit.sh — Shared output helper for Agentic Marketing Kit hooks
 #
 # Usage:
 #
