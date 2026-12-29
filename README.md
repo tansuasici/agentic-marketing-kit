@@ -67,6 +67,11 @@ Inside Claude Code:
 /plugin install marketing-kit@tansuasici
 ```
 
+Installed the plugin as `claude-marketing-kit`? Run
+`/plugin marketplace update claude-marketing-kit` and start a new session: the
+plugin moves to its new name. That first session can start without the kit's
+hooks; run `/reload-plugins` to load them.
+
 The plugin brings the skills, agents and hooks. The kit's `CLAUDE.md` rules
 don't load and nothing is added to your repo; at session start a hook tells
 Claude where the `MARKETING_MAP.md` template is. To get the rules and the map in
