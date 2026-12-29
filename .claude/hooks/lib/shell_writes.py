@@ -1,8 +1,9 @@
 """shell_writes.py — files a shell command writes with >, >>, tee or sed -i.
 
 Usage:
-  python3 shell_writes.py COMMAND ROOT
+  python3 shell_writes.py ROOT < COMMAND
 
+The command comes on stdin: as an argument, a long one is over the system limit.
 Prints one absolute path per line, only for paths inside ROOT. The command is
 tokenized, not grepped, so a ">" inside quotes or a heredoc body is not a write.
 Paths built from other variables can't be resolved and are left out. So is
@@ -141,9 +142,9 @@ def resolve(path, root):
 
 
 def main():
-    if len(sys.argv) < 3:
+    if len(sys.argv) < 2:
         return
-    command, root = sys.argv[1], sys.argv[2]
+    command, root = sys.stdin.read(), sys.argv[1]
     writes, commands = parse(command)
     for words in commands:
         writes += command_writes(words)

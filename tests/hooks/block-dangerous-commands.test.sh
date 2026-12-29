@@ -63,6 +63,22 @@ allows 'rm -rf /tmp/build'
 allows 'rm -rf /Users/someone/app/node_modules'
 allows 'rm notes.txt'
 
+# ---- long commands -----------------------------------------------------------
+
+# blocks_long FIRST_LINE REASON KB: the line, then KB of comment
+blocks_long() {
+  local err code
+  err=$(python3 -c 'import json,sys; print(json.dumps({"tool_name":"Bash","tool_input":{"command":sys.argv[1]+"\n# "+"x"*int(sys.argv[2])*1024}}))' "$1" "$3" \
+    | CLAUDE_PROJECT_DIR="$proj" "$HOOK" 2>&1 >/dev/null); code=$?
+  if [ "$code" -eq 2 ] && [[ "$err" == "BLOCKED: $2"* ]]; then ok "blocks with $3 KB after it: $1"; else bad "blocks with $3 KB after it: $1" "  got exit=$code: ${err:0:200}"; fi
+}
+for kb in 85 200 1500; do
+  blocks_long 'rm -rf /'                  "Recursive delete on root directory" "$kb"
+  blocks_long 'git reset --hard HEAD~1'   "git reset --hard" "$kb"
+  blocks_long 'psql -c "drop table users"' "SQL DROP" "$kb"
+  blocks_long 'echo hi > content/post.md' "shell write to a copy file" "$kb"
+done
+
 # ---- git, SQL, docker, permissions ------------------------------------------
 
 blocks 'git reset --hard HEAD~1'        "git reset --hard"

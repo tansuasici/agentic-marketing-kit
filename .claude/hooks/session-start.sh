@@ -44,12 +44,12 @@ MAP="$ROOT/MARKETING_MAP.md"
 if [ -f "$MAP" ]; then
   PRODUCT=$(section_line "$MAP" "Product")
   POSITIONING=$(section_line "$MAP" "Positioning")
-  if [ -z "$PRODUCT" ] || printf '%s' "$PRODUCT" | grep -q '<'; then
+  if [ -z "$PRODUCT" ] || [[ "$PRODUCT" == *'<'* ]]; then
     append_line "MARKETING_MAP.md is still the template. Fill it in (product, audience, positioning, evidence) before writing any copy: run /brief."
   else
     append_line "MARKETING_MAP.md is filled in. Read it before writing any copy."
     append_line "Product → $PRODUCT"
-    [ -n "$POSITIONING" ] && ! printf '%s' "$POSITIONING" | grep -q '<' && append_line "Positioning → $POSITIONING"
+    [ -n "$POSITIONING" ] && [[ "$POSITIONING" != *'<'* ]] && append_line "Positioning → $POSITIONING"
   fi
 else
   append_line "No MARKETING_MAP.md. Copy the kit template and fill it in before writing any copy."

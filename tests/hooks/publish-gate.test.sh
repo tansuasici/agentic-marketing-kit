@@ -34,7 +34,7 @@ bad() { fail=$((fail + 1)); printf 'FAIL %s\n%s\n' "$1" "$2"; }
 expect_has() {  # name output needle...
   local name="$1" out="$2"; shift 2
   for needle in "$@"; do
-    if ! printf '%s' "$out" | grep -qF -- "$needle"; then bad "$name" "  missing: $needle"$'\n'"  got: $out"; return; fi
+    if [[ "$out" != *"$needle"* ]]; then bad "$name" "  missing: $needle"$'\n'"  got: $out"; return; fi
   done
   ok "$name"
 }
